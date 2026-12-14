@@ -1,0 +1,39 @@
+{
+  "info": {
+    "name": "Books REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }],
+  "item": [
+    {
+      "name": "Get all books",
+      "request": { "method": "GET", "url": "{{baseUrl}}/books" }
+    },
+    {
+      "name": "Get book by id",
+      "request": { "method": "GET", "url": "{{baseUrl}}/books/1" }
+    },
+    {
+      "name": "Add a book",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Eloquent JavaScript\",\n  \"author\": \"Marijn Haverbeke\"\n}" },
+        "url": "{{baseUrl}}/books"
+      }
+    },
+    {
+      "name": "Update a book",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Clean Code (Updated)\",\n  \"author\": \"Robert C. Martin\"\n}" },
+        "url": "{{baseUrl}}/books/2"
+      }
+    },
+    {
+      "name": "Delete a book",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/books/3" }
+    }
+  ]
+}
